@@ -8,7 +8,7 @@
 
 #     def parse(self, response):
 #         yield response.css("title::text").getall()
-
+#practice file
 
 import scrapy
 
