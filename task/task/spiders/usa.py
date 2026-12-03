@@ -29,6 +29,3 @@ class UsaSpider(scrapy.Spider):
             "Artical category":cat
         }
         
-
-
-
