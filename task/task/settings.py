@@ -87,3 +87,12 @@ DOWNLOAD_DELAY = 1
 DOWNLOADER_MIDDLEWARE_RESPONSE_EXCEPTIONS = True
 FEED_EXPORT_ENCODING = "utf-8"
 FEED_MODE = "create"
+
+ITEM_PIPELINES = {
+    'scrapy.pipelines.files.FilesPipeline': 1,
+    'scrapy.pipelines.images.ImagesPipeline': 2,
+}
+
+# Set your destination folder (can also be an S3 or GCS URI like 's3://my-bucket/')
+# FILES_STORE = 'downloads/files'
+IMAGES_STORE = 'download/img'
