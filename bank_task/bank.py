@@ -20,6 +20,10 @@ class account():
         self.ballance = ballance
         self.password = password
         self.list_of_transection = list()
+        self.loan = 0
+        self.number_of_emi = 0
+        self.amount_of_emi = 0
+        self.remained_loan = 0 
 
 
     def login(self,account_number,password):
@@ -49,6 +53,9 @@ class account():
         for i in self.list_of_transection:
             print(i)
 
+    # def take_loan(self,amount):
+    #     self.credit(amount)
+    #     self.loan +=(amount+(amount*7/100))
 
 
 
@@ -59,9 +66,13 @@ class account():
 class Bank():
     list_of_account=list()
     bal_in_bank = 500000
+    acc_No = 1000
 
     def login(self):
-        account_number = input("enter account number :")
+        if self.acc_No == 1000:
+            print("*no account is available please first create account*")
+            return
+        account_number = int(input("enter account number :"))
         password = input("enter password :")
         for account in self.list_of_account:
             if account.account_number == account_number:
@@ -97,12 +108,15 @@ class Bank():
 
 
     def create_account(self):
-        account_holder = input("enter account holder :")
-        account_number = input("enter account number :")
+        account_holder = input("enter account holder Name:")
+         
         ballance = float(input("enter ballance amount :"))
-        password = input("enter password :")
-        acc = account(account_holder,account_number,ballance,password)
+        password = input("enter password for your account :")
+        acc = account(account_holder,self.acc_No,ballance,password)
         self.list_of_account.append(acc)
+        self.bal_in_bank+=ballance
+        print(f"your account No is : {self.acc_No}")
+        self.acc_No+=1
         print("account created successfully.")
 
 
@@ -124,10 +138,57 @@ class Bank():
                 print("----------------------------------")
                 print(f"account holder : {account.account_holder}")
                 print(f"ballance : {account.ballance}")
+                # print(f"ballance in bank :{self.bal_in_bank}")
                         
 
-    def take_loan(self):
-        print("under development.")
+    def take_loan(self,acc):
+        for account in self.list_of_account:
+            if account.account_number == acc: 
+                if account.number_of_emi > 0:
+                    print("*you can not take new loan right now because your EMI of previous loan is pending *")
+                    return
+                
+        amount = float(input("enter loan amount :"))
+        if amount <= self.bal_in_bank:
+            for account in self.list_of_account:
+                if account.account_number == acc:
+                    cre = account.credit(amount)
+                    if cre:
+                        print("* loan amount is credited on your account *")
+                        account.loan += (amount+(amount*7/100))
+                        account.number_of_emi += 12
+                        account.amount_of_emi += (account.loan/12)
+                        account.remained_loan = account.loan
 
+        else:
+            print("* insufisunt loan amount *")
+
+    def pay_emi(self,account_number):
+         
+        for account in self.list_of_account:
+            if account.account_number == account_number:
+                if account.number_of_emi <= 0 :
+                    print("*no EMI is pending *")
+                    return 
+                deb = account.debit(account.amount_of_emi)
+                if deb:
+                    account.number_of_emi -=1
+                    account.remained_loan -= account.amount_of_emi
+                    print("*EMI paid successfully*")
+                else:
+                    print("*EMI is not paid*")
+
+    def show_loan_detail(self,account_number):
+         for account in self.list_of_account:
+            if account.account_number == account_number:
+                print(f"total loan amount : {account.loan}")
+                print(f"remaining loan amount : {account.remained_loan}")
+                print(f"total number of emi pending : {account.number_of_emi}")
+                print(f"amount of one EMI : {account.amount_of_emi}")
+
+
+
+    
+                        
           
                             
