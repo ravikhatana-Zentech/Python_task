@@ -1,16 +1,18 @@
 # account transaction logic 
 
 class account():
-    def __init__(self,account_holder,account_number,ballance,password):
+
+    def __init__(self,account_holder,account_number,ballance,password,list_of_transection = None):
         self.account_holder = account_holder
         self.account_number = account_number
         self.ballance = ballance
         self.password = password
-        self.list_of_transection = list()
+        self.list_of_transection = [] 
         self.loan = 0
         self.number_of_emi = 0
         self.amount_of_emi = 0
         self.remained_loan = 0 
+        self.interest = 0 
 
     def debit(self,amount):
         self.ballance -= amount
@@ -31,22 +33,25 @@ class account():
             for i in self.list_of_transection:
                 print(i)
 
-    def take_loan(self,amount):
+    def take_loan(self,amount,year):
         self.ballance+=amount
-        self.loan += (amount+(amount*7/100))
-        self.number_of_emi += 12
-        self.amount_of_emi += (self.loan/12)
-        self.remained_loan = self.loan
+        self.remained_loan += (amount+((amount*7*year)/100))
+        self.number_of_emi += 12*year
+        self.amount_of_emi += (self.remained_loan/self.number_of_emi)
+        self.loan = amount
+        self.interest = ((amount*7*year)/100)
         self.list_of_transection.append({"loan taken" : amount})
         return True
 
     def pay_loan(self):
+        # print(f"total remaining loan amount :{self.remained_loan}")
         self.ballance -= self.remained_loan
         self.loan = 0
         self.number_of_emi = 0
         self.amount_of_emi = 0
         self.list_of_transection.append({"loan paid" : self.remained_loan})
         self.remained_loan = 0 
+        self.interest = 0
         return True
 
 
@@ -55,6 +60,11 @@ class account():
             print("* no pending loan is available *")
         else:
             print(f"total loan amount : {self.loan}")
-            print(f"remaining loan amount : {self.remained_loan}")
+            print(f"loan interest amount: {self.interest}")
+            print(f"interest rat par year : 7% ")
+            print(f"total loan amount + interest amount : {self.loan+self.interest}")
+            print(f"total remaining amount :{self.remained_loan}")
             print(f"total number of emi pending : {self.number_of_emi}")
+            # print(f"total number of emi : {self.year}")
             print(f"amount of one EMI : {self.amount_of_emi}")
+

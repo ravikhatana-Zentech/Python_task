@@ -16,7 +16,7 @@
 from validation.bank import Bank
 b1 = Bank()
 # acc = ""
-print("note : *if you haven't  account then please create account first")
+print("note : *if you haven't  account then please create account first*")
 while True :
     print("======================================================================================================================")
     print("what you want : \n1.Create account \n2.login to system \n3. back :")
@@ -25,11 +25,13 @@ while True :
         print("======================================================================================================================")
         b1.create_account()
     elif op1 == "2":
-        acc = b1.login()
+        acc_name = b1.login()
+        acc = acc_name["acc"]
+        name = acc_name["name"]
         if acc:
             print("======================================================================================================================")
             while True:
-                print("what you want: \n1.Debit amount \n2.credit amount \n3.show transaction history \n4.transfer amount \n5.show account info  \n6.loan section \n7.logout :  ")
+                print(f"what you want Mr./Mrs.*{name}* : \n1.withdraw amount in account \n2.Add amount from account \n3.show transaction history of your account \n4.transfer amount from your account \n5.show account info  \n6.loan section \n7.profile update \n8.logout :  ")
                 op2 = input("enter number according your choice :")
                 print("======================================================================================================================")
 
@@ -46,7 +48,7 @@ while True :
                 elif op2 == "6":
                     while True:
                         print("======================================================================================================================")
-                        print("what you want: \n1.take new loan \n2.pay EMI of current loan \n3.show loan Details \n4.pay Loan \n5.Back : ")
+                        print("what you want: \n1.take loan \n2.pay EMI of current loan \n3.show loan Details \n4.pay Loan \n5.Back : ")
                         loan_option = input("enter number according your choice :")
                         print("======================================================================================================================")
                         if loan_option == "1":
@@ -64,6 +66,8 @@ while True :
                         print("======================================================================================================================")
                         
                 elif op2 == "7":
+                    b1.update_profile(acc)
+                elif op2 == "8":
                     break
                 else:
                     print("*please enter valid number.*")
