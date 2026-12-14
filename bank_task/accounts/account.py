@@ -13,6 +13,9 @@ class account():
         self.amount_of_emi = 0
         self.remained_loan = 0 
         self.interest = 0 
+        self.loan_no = 0
+        self.list_of_loan = []
+        # self.list_of_op = []
 
     def debit(self,amount):
         self.ballance -= amount
@@ -34,6 +37,7 @@ class account():
                 print(i)
 
     def take_loan(self,amount,year):
+        self.loan_no+=1
         self.ballance+=amount
         self.remained_loan += (amount+((amount*7*year)/100))
         self.number_of_emi += 12*year
@@ -41,6 +45,7 @@ class account():
         self.loan = amount
         self.interest = ((amount*7*year)/100)
         self.list_of_transection.append({"loan taken" : amount})
+        self.list_of_loan.append({"loan No" : self.loan_no, "loan amount": self.loan})
         return True
 
     def pay_loan(self):

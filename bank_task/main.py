@@ -28,7 +28,10 @@ while True :
         acc_name = b1.login()
         acc = acc_name["acc"]
         name = acc_name["name"]
+        
         if acc:
+            b1.show_account_info(acc)
+            b1.show_loan_detail(acc)
             print("======================================================================================================================")
             while True:
                 print(f"what you want Mr./Mrs.*{name}* : \n1.withdraw amount in account \n2.Add amount from account \n3.show transaction history of your account \n4.transfer amount from your account \n5.show account info  \n6.loan section \n7.profile update \n8.logout :  ")
@@ -37,29 +40,53 @@ while True :
 
                 if op2 == "1":
                     b1.debit(acc)
+                    b1.show_account_info(acc)
+                    b1.show_loan_detail(acc)
                 elif op2 == "2":
                     b1.credit(acc)
+                    b1.show_account_info(acc)
+                    b1.show_loan_detail(acc)
                 elif op2 == "3":
-                    b1.show_transection(acc)    
+                    b1.show_transection(acc) 
+                    b1.show_account_info(acc)  
+                    b1.show_loan_detail(acc) 
                 elif op2 == "4":
                     b1.transfer_money(acc)
+                    b1.show_account_info(acc)
+                    b1.show_loan_detail(acc)
                 elif op2 == "5":
                     b1.show_account_info(acc)
+                    b1.show_loan_detail(acc)
+                    
                 elif op2 == "6":
                     while True:
                         print("======================================================================================================================")
-                        print("what you want: \n1.take loan \n2.pay EMI of current loan \n3.show loan Details \n4.pay Loan \n5.Back : ")
+                        print("what you want: \n1.take loan \n2.pay EMI of current loan \n3.show currant loan Details \n4.pay currant Loan \n5.show loan history \n6.Back : ")
                         loan_option = input("enter number according your choice :")
                         print("======================================================================================================================")
                         if loan_option == "1":
                             b1.take_loan(acc)
+                            b1.show_account_info(acc)
+                            b1.show_loan_detail(acc)
                         elif loan_option == "2":
                             b1.pay_emi(acc)
+                            b1.show_account_info(acc)
+                            b1.show_loan_detail(acc)
                         elif loan_option == "3":
-                            b1.show_loan_detail(acc)    
+                            b1.show_loan_detail(acc)
+                            b1.show_account_info(acc)   
+
                         elif loan_option == "4":
                             b1.pay_loan(acc)
+                            b1.show_account_info(acc)
+                            b1.show_loan_detail(acc)
                         elif loan_option == "5":
+                            b1.show_loan_history(acc)
+                            b1.show_account_info(acc)
+                            b1.show_loan_detail(acc)
+                        elif loan_option == "6":
+                            b1.show_account_info(acc)
+                            b1.show_loan_detail(acc)
                             break
                         else:   
                             print("*please enter valid number.*")
@@ -67,13 +94,16 @@ while True :
                         
                 elif op2 == "7":
                     b1.update_profile(acc)
+                    b1.show_account_info(acc)
                 elif op2 == "8":
+                    b1.show_account_info(acc)
                     break
                 else:
                     print("*please enter valid number.*")
                 print("======================================================================================================================")
             
     elif op1 == "3":
+
         break
 
     else:

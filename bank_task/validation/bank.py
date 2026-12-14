@@ -3,28 +3,37 @@ import json
 from accounts.account import account  
 
 class Bank():
-
     list_of_account = []
     bal_in_bank = 100000
     acc_No = 1000
 
-    def __init__(self):
-        # self.save()
-        with open("./data/accounts_data.json",'r') as file:
-            data = json.load(file)
+    # def __init__(self):
+    #     # self.save()
+    #     with open("./data/accounts_data.json",'r') as file:
+    #         data = json.load(file)
 
-        self.list_of_account = []
-        for acc_data in data["list_of_account"]:
-            acc= account.__new__(account)
-            acc.__dict__.update(acc_data)
-            self.list_of_account.append(acc)
-        self.bal_in_bank = data["ballance"]
-        self.acc_No = data["acc_No"]
+    #     self.list_of_account = []
+    #     for acc_data in data["list_of_account"]:
+    #         acc= account.__new__(account)
+    #         acc.__dict__.update(acc_data)
+    #         self.list_of_account.append(acc)
+    #     self.bal_in_bank = data["ballance"]
+    #     self.acc_No = data["acc_No"]
 
-    def save(self):
-        data = { "list_of_account" : [vars(acc) for acc in self.list_of_account],"ballance":self.bal_in_bank,"acc_No":self.acc_No}
-        with open("./data/accounts_data.json",'w') as file:
-            json.dump(data,file)
+
+
+
+    # def save(self,acc):
+        # data = { "list_of_account" : [vars(acc) for acc in self.list_of_account],"ballance":self.bal_in_bank,"acc_No":self.acc_No}
+        # with open("./data/accounts_data.json",'w') as file:
+        #     json.dump(data,file)
+        # for account in self.list_of_account:
+            # if account.account_number == acc:
+                # print("----------------------------------------------------")
+                # print(f"account details of {acc} :")
+                # print(f"account holder name : {account.account_holder}")
+		# print(f"account ballance : {account.ballance}")
+
    
     def login(self):
         if self.acc_No == 1000:
@@ -70,10 +79,11 @@ class Bank():
                                     cre = account.debit(amount)
                                     if cre:
                                         self.bal_in_bank -= amount
-                                        self.save()
+                                        
                                         return
                                     else:
                                         print("* server Error please try later*")
+					    
                                         break
                     except:
                         print("* please enter valid amount *")
@@ -97,7 +107,7 @@ class Bank():
                             cre = account.credit(amount)
                             if cre:
                                 self.bal_in_bank += amount
-                                self.save()
+                                
                                 return
                             else:
                                 print("* server Error please try later*")
@@ -175,7 +185,7 @@ class Bank():
         print(f"your account No is : * {self.acc_No} *")
         self.acc_No+=1
         print("* account created successfully. *")
-        self.save()
+        
 
 
     def transfer_money(self,sender):
@@ -207,7 +217,7 @@ class Bank():
                                 if recive_account.account_number == receiver_account:
                                     if send_account.debit(amount) and recive_account.credit(amount):
                                         print("* transaction done successfully. *")
-                                        self.save()
+                                        
                                         return
                             else:
                                 print("* please enter valid receiver's account number transaction failed.*")
@@ -226,6 +236,9 @@ class Bank():
                 print(f"account holder : {account.account_holder}")
                 print(f"account Number :{acc}")
                 print(f"account ballance : {account.ballance}")
+
+		
+		
                         
 
     def take_loan(self,acc):
@@ -273,8 +286,9 @@ class Bank():
                                 print("----------------------------------------------")
 
                                 if ln:
-                                    self.save()
+                                    
                                     print("* loan amount is credited on your account *")
+				    
                     else:
                         print("* insufisunt loan amount *")
 
@@ -298,7 +312,7 @@ class Bank():
                 
                     deb = account.pay_loan()
                     if deb:
-                        self.save()
+                        
                         print("*Loan paid successfully*")
                     else:
                         print("*Loan is not paid any server error*")
@@ -330,7 +344,7 @@ class Bank():
                     if deb:
                         account.number_of_emi -=1
                         account.remained_loan -= account.amount_of_emi
-                        self.save()
+                        
                         print("*EMI paid successfully*")
                         
                     else:
@@ -345,6 +359,16 @@ class Bank():
          for account in self.list_of_account:
             if account.account_number == account_number:
                 account.show_loan_details()
+
+    def show_loan_history(self,acc):
+        for account in self.list_of_account:
+            if account.account_number == acc:
+                if account.loan_no == 0:
+                    print("*no loan is taken yet.*")
+                    return
+                else:
+                    for loan in account.list_of_loan:
+                        print(loan)
 
                 
     def update_profile(self,acc):
@@ -368,6 +392,8 @@ class Bank():
                                 print("* name must contains only alphabets *")
                             else:
                                 account.account_holder = name
+				
+                                print("* account holder name updated successfully *")
                                 break
                     elif inp == "2":
                         old = input("enter old password :")
@@ -397,6 +423,8 @@ class Bank():
                                             print("old password and new password must not be same.")
                                         else:
                                             account.password = newp
+					    
+                                            print("* account password updated successfully *")
                                             break
                             
                         else:
