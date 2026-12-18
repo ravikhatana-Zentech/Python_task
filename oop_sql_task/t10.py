@@ -57,4 +57,13 @@ products = mymodel.fetchall()
 for p in products:
   print(p)
   
+  
+print("using f string :")  
+n = 1  
+mymodel.execute(f"SELECT * From product where id = {n}")
+products = mymodel.fetchall()
+for p in products:
+  print(p)  
+  
+  
 db.commit()
